@@ -4,9 +4,16 @@ import app from "@/lib/config/app.config";
 
 /**
  * 404 not found. Renders the shared Omni `<NotFoundPage>` (in-shell,
- * theme-aware, prominent "404"), branded with Lattice's wordmark; the app has
- * no distinct header logomark. Home points at the app root.
+ * theme-aware, prominent "404"), branded with Lattice's name and the synced
+ * catalog mark (`bun brand:sync`). Home points at the app root.
  */
-const NotFound = () => <NotFoundPage appName={app.name} />;
+const NotFound = () => (
+  <NotFoundPage
+    appName={app.name}
+    appLogo={
+      <img src="/brand/mark.svg" alt="" aria-hidden className="size-7" />
+    }
+  />
+);
 
 export default NotFound;
